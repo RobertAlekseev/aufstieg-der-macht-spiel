@@ -1,0 +1,11 @@
+{
+  "name": "Aufstieg der Macht",
+  "short_name": "Aufstieg",
+  "description": "Vom Ortsverein ins Kanzleramt: ein satirischer Karriere-Simulator.",
+  "lang": "de",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#1d3557",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

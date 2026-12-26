@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aufstieg der Macht – Satire</title>
+  <meta name="description" content="Vom Ortsverein ins Kanzleramt: ein satirischer Karriere-Simulator. Entscheidungen statt Warten, ohne Kaufen.">
+  <meta name="theme-color" content="#1d3557">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Aufstieg der Macht</h1>
+    <span class="tag">Satire</span>
+  </header>
+
+  <main id="app">
+    <section class="card status" aria-live="polite">
+      <div class="rank">
+        <p id="rank-name" class="rank-name"></p>
+        <p id="rank-time" class="muted"></p>
+      </div>
+      <div class="bar" title="Einfluss bis zur nächsten Stufe"><i id="bar-fill"></i><span id="bar-text"></span></div>
+      <ol id="ladder" class="ladder" aria-label="Laufbahn"></ol>
+    </section>
+
+    <section class="card controls" aria-label="Tempo">
+      <div class="speed" role="radiogroup" aria-label="Geschwindigkeit">
+        <button data-speed="0" title="Anhalten">⏸</button>
+        <button data-speed="1">1×</button>
+        <button data-speed="4">4×</button>
+        <button data-speed="16">16×</button>
+        <button data-speed="next" title="Bis zur nächsten Entscheidung vorspulen">⏭ Bis zur Entscheidung</button>
+      </div>
+      <label class="check"><input id="auto" type="checkbox"> Routine selbst entscheiden lassen, Linie
+        <select id="line" aria-label="Linie für Routineentscheidungen"></select>
+      </label>
+      <p class="muted small">1× ist eine Sitzungswoche je Sekunde. Bei jeder wichtigen Entscheidung hält das Spiel an.</p>
+      <p class="muted small keys">Tastatur: Leertaste Pause/Weiter · N bis zur Entscheidung · 1–5 Option wählen · D Durchbruch wagen</p>
+    </section>
+
+    <section id="decision" class="card decision" hidden aria-live="assertive"></section>
+    <section id="breakthrough" class="card breakthrough" hidden></section>
+    <section id="ending" class="card ending" hidden></section>
+
+    <section class="card">
+      <h2>Ressourcen</h2>
+      <dl id="resources" class="resources"></dl>
+      <p id="resource-help" class="muted small" aria-live="polite">Tipp auf eine Ressource erklärt sie.</p>
+    </section>
+
+    <section class="card">
+      <h2>Konkurrenz und Flügel</h2>
+      <div id="rival"></div>
+    </section>
+
+    <section class="card">
+      <h2>Techniken</h2>
+      <ul id="techniques" class="techniques"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Büro</h2>
+      <ul id="staff" class="techniques staff"></ul>
+      <p id="staff-note" class="muted small"></p>
+    </section>
+
+    <section class="card">
+      <h2>Chronik</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Pressespiegel</h2>
+      <ol id="press" class="log"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Erfolge</h2>
+      <p id="stats" class="muted small"></p>
+      <ul id="achievements" class="achievements"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Vermächtnis</h2>
+      <p id="legacy-note" class="muted small"></p>
+      <ul id="endowments" class="techniques"></ul>
+    </section>
+
+    <section class="card" id="archive-card" hidden>
+      <h2>Frühere Karrieren</h2>
+      <ol id="archive" class="archive"></ol>
+    </section>
+
+    <section class="card saves">
+      <h2>Spielstand</h2>
+      <p id="save-status" class="muted small" role="status"></p>
+      <label class="field">Automatisch sichern in
+        <select id="save-target">
+          <option value="local">nur diesem Browser</option>
+          <option value="folder">einem Ordner auf diesem Computer</option>
+          <option value="github">meinem GitHub-Konto (Gist)</option>
+          <option value="drive">meinem Google Drive</option>
+        </select>
+      </label>
+      <p class="muted small">Im Browser wird immer mitgesichert. Beim Laden gewinnt der neuere Stand.</p>
+
+      <details id="box-folder" class="more">
+        <summary>Ordner auf diesem Computer</summary>
+        <p id="folder-info" class="muted small"></p>
+        <div class="row">
+          <button id="folder-choose">Ordner wählen</button>
+          <button id="folder-save">Jetzt sichern</button>
+          <button id="folder-load">Laden</button>
+        </div>
+        <div class="row">
+          <button id="file-download">Als Datei herunterladen</button>
+          <button id="file-upload">Datei laden</button>
+        </div>
+      </details>
+
+      <details id="box-github" class="more">
+        <summary>GitHub-Konto</summary>
+        <p class="muted small">Gesichert wird als geheimer Gist. Lege auf github.com unter Settings → Developer settings → Fine-grained tokens ein Token an, das nur „Gists: Read and write“ darf, und trage es hier ein. Das Token bleibt in diesem Browser.</p>
+        <label class="field">Token <input id="github-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <div class="row">
+          <button id="github-connect">Token merken</button>
+          <button id="github-save">Jetzt sichern</button>
+          <button id="github-load">Laden</button>
+          <button id="github-forget" class="quiet">Token vergessen</button>
+        </div>
+      </details>
+
+      <details id="box-drive" class="more">
+        <summary>Google Drive</summary>
+        <p id="drive-info" class="muted small"></p>
+        <div class="row">
+          <button id="drive-connect">Mit Google verbinden</button>
+          <button id="drive-save">Jetzt sichern</button>
+          <button id="drive-load">Laden</button>
+          <button id="drive-forget" class="quiet">Trennen</button>
+        </div>
+      </details>
+
+      <div class="row">
+        <button id="restart" class="quiet">Neue Karriere beginnen</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Satire. Alle Personen, Parteien und Orte sind erfunden. Keine Käufe, keine Werbung, keine Wartezeiten.
+      <a href="datenschutz.html">Datenschutz</a> · <span id="version"></span></p>
+  </footer>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz – Aufstieg der Macht</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Datenschutz</h1></header>
+  <main>
+    <section class="card" style="grid-column: 1 / -1">
+      <p>Das Spiel läuft vollständig in deinem Browser. Es gibt keinen Server des Spiels, keine Anmeldung beim Spiel, keine Werbung, keine Analyse und keine Käufe.</p>
+      <h2>Was wo gespeichert wird</h2>
+      <ul>
+        <li><b>In deinem Browser</b> (Local Storage): der Spielstand und die Einstellungen der Speicherorte. Gelöscht wird beides, wenn du die Website-Daten im Browser entfernst.</li>
+        <li><b>In einem Ordner auf deinem Computer</b>, nur wenn du einen wählst: die Datei <code>aufstieg-spielstand.json</code>. Den Zugriff auf den Ordner merkt sich der Browser (IndexedDB).</li>
+        <li><b>In deinem GitHub-Konto</b>, nur wenn du ein Token einträgst: ein geheimer Gist mit dem Spielstand. Das Token bleibt in deinem Browser und geht nur an <code>api.github.com</code>. Es gelten die Datenschutzbestimmungen von GitHub.</li>
+        <li><b>In deinem Google Drive</b>, nur wenn du dich verbindest: die Datei im Ordner „Aufstieg der Macht“. Die Anmeldung läuft über Google; das Spiel erhält ein kurzlebiges Zugriffsrecht nur auf die Dateien, die es selbst anlegt (<code>drive.file</code>). Es gelten die Datenschutzbestimmungen von Google.</li>
+      </ul>
+      <p>Der Spielstand enthält keine persönlichen Angaben, nur den Verlauf der erfundenen Karriere.</p>
+      <p><a href="./">Zurück zum Spiel</a></p>
+    </section>
+  </main>
+</body>
+</html>
